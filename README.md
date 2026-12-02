@@ -1,17 +1,69 @@
-# gradebook-service
+# Gradebook Service
 
-The department's gradebook. Records students, assessments and marks; reports percentages.
+A lightweight academic gradebook HTTP service using Python’s standard library.
 
-```bash
-python3 gradebook.py          # http://localhost:8000
+![Language](https://img.shields.io/badge/Project-Python-2563eb) ![Scope](https://img.shields.io/badge/Scope-Academic%20project-64748b)
+
+## Features
+
+- Record students, assessments and marks.
+- calculate percentages.
+- persist state in JSON.
+- return structured HTTP errors..
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Client --> Handler[HTTP handler] --> Models[Validation and domain functions] --> State[In-memory state] --> JSON[gradebook.json]
 ```
 
-```bash
-curl -X POST localhost:8000/students     -d '{"id":"S1","name":"Ayesha"}'
-curl -X POST localhost:8000/assessments  -d '{"id":"A1","title":"Quiz 1","weight":"10","total":"20"}'
-curl -X POST localhost:8000/marks        -d '{"student":"S1","assessment":"A1","score":"15"}'
-curl localhost:8000/students/S1
-curl localhost:8000/report
+`gradebook.py` handles HTTP routing, storage and reporting; `models.py` validates input; `errors.py` defines domain errors; `tests/` contains pytest tests.
+
+## Getting started
+
+Clone the repository and open its root in a terminal. Windows commands below assume Python, Node.js or a GCC C++ compiler is available as appropriate.
+
+```powershell
+git clone https://github.com/burhanahmad878/gradebook-service.git
+cd gradebook-service
+python gradebook.py 8000
 ```
 
-It works. That is the only claim made for it.
+Use fictional records on a trusted local network; the server has no authentication.
+
+## API overview
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/` | Health response |
+| GET | `/students` | List students |
+| GET | `/students/{id}` | Student details |
+| GET | `/assessments` | List assessments |
+| GET | `/report` | Grade report |
+| POST | `/students` | Create student |
+| POST | `/assessments` | Create assessment |
+| POST | `/marks` | Submit mark (review current handler) |
+
+## Verification
+
+**Source snapshot result:** 20 tests passed in an isolated source copy.
+
+To reproduce the relevant check (run from the appropriate source directory):
+
+```text
+python -m pip install pytest
+python -m pytest -q
+```
+
+## Limitations and future improvements
+
+No authentication or database server. Binds to all interfaces; use only on a trusted local network. The student detail percentage and weighted report calculation differ; review grading rules before reuse. The later `add_mark` definition shadows an earlier definition; HTTP mark submission needs explicit regression testing.
+
+## Author
+
+[Burhan Ahmad](https://github.com/burhanahmad878) — Software Engineering student.
+
+## License
+
+No new license is granted by this documentation. Check the repository for existing licensing terms before redistribution.

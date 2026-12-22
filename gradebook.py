@@ -74,32 +74,18 @@ def get_assessments() -> list[dict[str, Any]]:
     return list(STATE["assessments"].values())
 
 
-def pct(sid: str) -> str:
-    """Return a student's weighted percentage formatted to two decimals."""
-    if sid not in STATE["students"]:
+def pct(state: dict[str, Any], sid: str) -> str:
+    total = 0.0
+    got = 0.0
+    for mark in state["marks"]:
+        if mark["student"] == sid:
+            assessment = state["assessments"].get(mark["assessment"])
+            if assessment:
+                got = got + float(mark["score"]) * float(assessment["weight"]) / float(assessment["total"])
+                total = total + float(assessment["weight"])
+    if total == 0:
         return "0"
-
-    student_marks = [m for m in STATE["marks"] if m["student"] == sid]
-    if not student_marks:
-        return "0"
-
-    total_earned = 0.0
-    total_possible = 0.0
-    for m in student_marks:
-        aid = m["assessment"]
-        if aid in STATE["assessments"]:
-            assessment = STATE["assessments"][aid]
-            score = float(m["score"])
-            total = float(assessment["total"])
-            weight = float(assessment["weight"])
-            if total > 0:
-                total_earned += (score / total) * weight
-            total_possible += weight
-
-    if total_possible > 0:
-        return str(round(total_earned, 2))
-    return "0"
-
+    return str(round(got, 2))
 
 def get_report() -> list[dict[str, Any]]:
     """Generate summary report for all students."""

@@ -1,7 +1,9 @@
 """Unit tests for student percentage calculation (pct) with parametrization."""
 
-import pytest
+from typing import Any
+
 import gradebook
+import pytest
 
 
 @pytest.mark.parametrize(
@@ -14,16 +16,20 @@ import gradebook
         pytest.param({"A1": 15, "A2": 40}, "31.5", id="two-assessments"),
     ],
 )
-def test_percentage_for_scores(loaded: dict, scores: dict, expected: str) -> None:
+def test_percentage_for_scores(state: dict[str, Any], scores: dict[str, int], expected: str) -> None:
     """Test various score combinations produce the expected weighted percentage."""
     for assessment, score in scores.items():
-        loaded["marks"].append({"student": "S1", "assessment": assessment, "score": score})
-    result = gradebook.pct("S1")
+        state["marks"].append({"student": "S1", "assessment": assessment, "score": score})
+    result = gradebook.pct(state, "S1")
     assert result == expected
 
 
-def test_mark_for_unknown_assessment_is_ignored(loaded: dict) -> None:
+def test_mark_for_unknown_assessment_is_ignored(state: dict[str, Any]) -> None:
     """Marks tied to an unknown assessment ID should be ignored."""
-    loaded["marks"].append({"student": "S1", "assessment": "GHOST", "score": 15})
-    result = gradebook.pct("S1")
+    state["marks"].append({"student": "S1", "assessment": "GHOST", "score": 15})
+    result = gradebook.pct(state, "S1")
     assert result == "0"
+
+
+def test_pct_accepts_explicit_state(state: dict[str, Any]) -> None:
+    assert gradebook.pct(state, "S1") == "0"

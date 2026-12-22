@@ -174,3 +174,9 @@ Note: `report.py` (from Lab 07) is outside today's task.
 | `gradebook.py` — `Handler._get` (`/report` route, `{"id": sid, "name": s["name"], "pct": pct(sid)}`) | `gradebook.STATE` | Update to `pct(STATE, sid)` |
 | `tests/test_pct.py` — percentage tests using `loaded` fixture | `gradebook.STATE` (patched by `loaded`) | Switch fixture from `loaded` to `state` and call `pct(state, sid)` |
 | `tests/test_properties.py` — property test using `patch.object` on `gradebook.STATE` | `gradebook.STATE` (patched with `patch.object`) | Remove `patch.object` and pass local `state` directly: `pct(state, sid)` |
+
+## Lab 09 — Task 2: `export_report` Responsibilities
+1. Format rows as CSV text.
+2. Format rows as JSON text.
+3. Select the format / reject unknown formats with `ValueError`.
+4. Write the rendered text to a file on disk.

@@ -33,3 +33,19 @@ def export_report(rows: list[dict[str, Any]], fmt: str, path: str) -> None:
     text = render(rows, fmt)
     with open(path, "w", encoding="utf8") as f:
         f.write(text)
+
+def test_text_export(tmp_path: Path) -> None:
+    path = tmp_path / "report.txt"
+    export_report(ROWS, "text", str(path))
+    assert path.read_text(encoding="utf8") == (
+        "S1 Ayesha 84.0\n"
+        "S2 Bilal 40.0\n"
+    )
+def to_text(rows: list[dict[str, Any]]) -> str:
+    return "\n".join(f"{row['id']} {row['name']} {row['percentage']}" for row in rows) + "\n"
+
+FORMATTERS: dict[str, Formatter] = {
+    "csv": to_csv,
+    "json": to_json,
+    "text": to_text,
+}

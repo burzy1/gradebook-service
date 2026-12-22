@@ -160,6 +160,12 @@ bisect found first 'bad' commit
 
 ## Lab 08 — `pct()` Dependency Table
 
+## Lab 08 — Task 5 Summary
+
+- **Observed `GET /report` response:** `200 OK` with JSON rows in insertion order: `S2` (Bilal, `"75.0"`) followed by `S1` (Ayesha, `"0"`).
+- **Callers changed:** Updated `pct(state, sid)` and `Handler._get` in `gradebook.py`, switched `tests/test_pct.py` from `loaded` to `state`, removed `patch.object` in `tests/test_properties.py` to pass local `state` directly, and updated `tests/test_weak.py` to pass `STATE` explicitly.
+- **Behaviour to address separately:** Keep the existing `pct()` calculation and `GET /report` output unchanged for this lab; address the percentage formula discrepancy (`"75.0"` vs weighted `"7.5"`) in a separate change.
+
 Note: `report.py` (from Lab 07) is outside today's task.
 
 | Caller | Hidden dependency | Change needed |

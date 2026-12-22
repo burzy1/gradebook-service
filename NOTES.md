@@ -191,4 +191,4 @@ Note: `report.py` (from Lab 07) is outside today's task.
 # Lab 10 notes
 
 ## Lab 10 — Task 4: `git bisect` Result
-- First bad commit: `<hash>` — `<message>`
+- First bad commit: `5451e4ca2cd1f62f32ec5bbfb3b85bc13b841408` — `Tidy can_sit_exam`

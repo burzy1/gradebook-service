@@ -6,6 +6,7 @@ from typing import Any
 
 import gradebook
 import pytest
+import json
 
 
 @pytest.fixture
@@ -34,3 +35,34 @@ def test_student_is_found_with_a_trailing_slash_or_query(port: int, path: str) -
 def test_body_that_is_not_utf8_is_a_bad_request(port: int) -> None:
     status, _ = send(port, "POST", "/students", body=b"\x80\x81\x82")
     assert status == 400
+
+def test_report_lists_students_and_percentages_in_insertion_order(
+    port: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        gradebook,
+        "STATE",
+        {"students": {}, "assessments": {}, "marks": []},
+    )
+    send(port, "POST", "/students", json.dumps({"id": "S2", "name": "Bilal"}).encode())
+    send(port, "POST", "/students", json.dumps({"id": "S1", "name": "Ayesha"}).encode())
+    send(
+        port,
+        "POST",
+        "/assessments",
+        json.dumps({"id": "A1", "weight": 10, "total": 20}).encode(),
+    )
+    send(
+        port,
+        "POST",
+        "/marks",
+        json.dumps({"student": "S2", "assessment": "A1", "score": 15}).encode(),
+    )
+
+    status, body = send(port, "GET", "/report")
+
+    assert status == 200
+    assert json.loads(body) == [
+        {"id": "S2", "name": "Bilal", "pct": "75.0"},
+        {"id": "S1", "name": "Ayesha", "pct": "0"},
+    ]

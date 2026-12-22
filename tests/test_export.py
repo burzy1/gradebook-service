@@ -32,3 +32,30 @@ def test_unknown_format_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="unknown format"):
         export_report(ROWS, "xml", str(path))
     assert not path.exists()
+
+def test_csv_export_with_fake_writer() -> None:
+    calls: list[tuple[str, str]] = []
+
+    def fake_writer(path: str, text: str) -> None:
+        calls.append((path, text))
+
+    export_report(ROWS, "csv", "memory.csv", write=fake_writer)
+
+    assert calls == [
+        (
+            "memory.csv",
+            "id,name,percentage\nS1,Ayesha,84.0\nS2,Bilal,40.0\n",
+        )
+    ]
+
+
+def test_unknown_format_writes_nothing_with_fake_writer() -> None:
+    calls: list[tuple[str, str]] = []
+
+    def fake_writer(path: str, text: str) -> None:
+        calls.append((path, text))
+
+    with pytest.raises(ValueError, match="unknown format"):
+        export_report(ROWS, "xml", "memory.xml", write=fake_writer)
+
+    assert calls == []

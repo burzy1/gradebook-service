@@ -16,9 +16,14 @@ def to_json(rows: list[dict[str, Any]]) -> str:
     return json.dumps(rows, indent=2) + "\n"
 
 
+def to_text(rows: list[dict[str, Any]]) -> str:
+    return "\n".join(f"{row['id']} {row['name']} {row['percentage']}" for row in rows) + "\n"
+
+
 FORMATTERS: dict[str, Formatter] = {
     "csv": to_csv,
     "json": to_json,
+    "text": to_text,
 }
 
 
@@ -29,23 +34,16 @@ def render(rows: list[dict[str, Any]], fmt: str) -> str:
     return formatter(rows)
 
 
-def export_report(rows: list[dict[str, Any]], fmt: str, path: str) -> None:
-    text = render(rows, fmt)
+def write_file(path: str, text: str) -> None:
     with open(path, "w", encoding="utf8") as f:
         f.write(text)
 
-def test_text_export(tmp_path: Path) -> None:
-    path = tmp_path / "report.txt"
-    export_report(ROWS, "text", str(path))
-    assert path.read_text(encoding="utf8") == (
-        "S1 Ayesha 84.0\n"
-        "S2 Bilal 40.0\n"
-    )
-def to_text(rows: list[dict[str, Any]]) -> str:
-    return "\n".join(f"{row['id']} {row['name']} {row['percentage']}" for row in rows) + "\n"
 
-FORMATTERS: dict[str, Formatter] = {
-    "csv": to_csv,
-    "json": to_json,
-    "text": to_text,
-}
+def export_report(
+    rows: list[dict[str, Any]],
+    fmt: str,
+    path: str,
+    write: Callable[[str, str], None] = write_file,
+) -> None:
+    text = render(rows, fmt)
+    write(path, text)

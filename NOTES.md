@@ -157,3 +157,14 @@ bisect found first 'bad' commit
 | Long function | `build_report` handles weighting marks, assigning letter grades, formatting lines, and calculating the class average | Extract Function |
 | Duplicate code | `build_report` has two identical `if/elif/else` chains converting a numeric score to a letter grade (once for each student, once for the class average) | Extract Function |
 | Magic numbers | `build_report`: bare grade thresholds `85`, `70`, `50` appear in both `if/elif` chains | Named Constant |
+
+## Lab 08 — `pct()` Dependency Table
+
+Note: `report.py` (from Lab 07) is outside today's task.
+
+| Caller | Hidden dependency | Change needed |
+| :--- | :--- | :--- |
+| `gradebook.py` — `Handler._get` (student detail route, `s["percentage"] = pct(sid)`) | `gradebook.STATE` | Update to `pct(STATE, sid)` |
+| `gradebook.py` — `Handler._get` (`/report` route, `{"id": sid, "name": s["name"], "pct": pct(sid)}`) | `gradebook.STATE` | Update to `pct(STATE, sid)` |
+| `tests/test_pct.py` — percentage tests using `loaded` fixture | `gradebook.STATE` (patched by `loaded`) | Switch fixture from `loaded` to `state` and call `pct(state, sid)` |
+| `tests/test_properties.py` — property test using `patch.object` on `gradebook.STATE` | `gradebook.STATE` (patched with `patch.object`) | Remove `patch.object` and pass local `state` directly: `pct(state, sid)` |

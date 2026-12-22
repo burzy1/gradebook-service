@@ -180,3 +180,10 @@ Note: `report.py` (from Lab 07) is outside today's task.
 2. Format rows as JSON text.
 3. Select the format / reject unknown formats with `ValueError`.
 4. Write the rendered text to a file on disk.
+
+## Lab 09 — Task 6: SOLID Summary & Design Restraint
+- **Task 2 (Single Responsibility):** Separated CSV/JSON formatting (`to_csv`, `to_json`) from format selection and file writing.
+- **Task 3 (Open/Closed):** Replaced the `if/elif` branch with the `FORMATTERS` registry and `render()` lookup.
+- **Task 4 (Open/Closed in practice):** Added `to_text` and registered `"text"` with insertions only in `export.py`.
+- **Task 5 (Dependency Inversion):** Extracted `write_file` and injected `write` into `export_report` so tests can use a fake writer.
+- **Why no `Formatter` ABC with per-format subclasses:** Python functions and a dictionary registry already cover this with less boilerplate; an abstract base class with one subclass per format would be over-engineering.

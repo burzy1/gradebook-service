@@ -1,5 +1,20 @@
 from typing import Any
 
+GRADE_A = 85
+GRADE_B = 70
+GRADE_C = 50
+
+
+def letter_grade(score: float) -> str:
+    if score >= GRADE_A:
+        return "A"
+    elif score >= GRADE_B:
+        return "B"
+    elif score >= GRADE_C:
+        return "C"
+    else:
+        return "F"
+
 
 def weighted_score(marks: list[dict[str, Any]]) -> float:
     score = 0.0
@@ -13,14 +28,7 @@ def build_report(rows: list[dict[str, Any]]) -> str:
     total_score = 0.0
     for student in rows:
         score = weighted_score(student["marks"])
-        if score >= 85:
-            grade = "A"
-        elif score >= 70:
-            grade = "B"
-        elif score >= 50:
-            grade = "C"
-        else:
-            grade = "F"
+        grade = letter_grade(score)
         report = (
             report
             + student["id"]
@@ -35,14 +43,7 @@ def build_report(rows: list[dict[str, Any]]) -> str:
         total_score = total_score + score
     if len(rows) > 0:
         average = total_score / len(rows)
-        if average >= 85:
-            average_grade = "A"
-        elif average >= 70:
-            average_grade = "B"
-        elif average >= 50:
-            average_grade = "C"
-        else:
-            average_grade = "F"
+        average_grade = letter_grade(average)
         report = (
             report
             + "Class average "

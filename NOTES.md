@@ -189,3 +189,6 @@ Note: `report.py` (from Lab 07) is outside today's task.
 - **Why no `Formatter` ABC with per-format subclasses:** Python functions and a dictionary registry already cover this with less boilerplate; an abstract base class with one subclass per format would be over-engineering.
 
 # Lab 10 notes
+
+## Lab 10 — Task 4: `git bisect` Result
+- First bad commit: `<hash>` — `<message>`

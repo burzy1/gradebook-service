@@ -149,3 +149,11 @@ bisect found first 'bad' commit
 | Bug B | `add_assessment` mutated `state["assessments"]` before `save()` without rollback on `OSError` | Wrapped `save()` in `try...except` to delete the added assessment, log `log.warning(...)`, and re-raise | `test_failed_save_leaves_no_trace` |
 | Bug C | `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte` | Decode body inside `try...except ValueError` in `_parse_json_body` to raise `ValidationError` (HTTP 400) | `test_body_that_is_not_utf8_is_a_bad_request` |
 
+# Code Smells in `report.py`
+
+| Smell | Where | Refactoring |
+| :--- | :--- | :--- |
+| Unclear names | `build_report`: `r`, `t`, `g`, `m`, `sum_all`, `avg`, `ag`, `text` | Rename Variable |
+| Long function | `build_report` handles weighting marks, assigning letter grades, formatting lines, and calculating the class average | Extract Function |
+| Duplicate code | `build_report` has two identical `if/elif/else` chains converting a numeric score to a letter grade (once for each student, once for the class average) | Extract Function |
+| Magic numbers | `build_report`: bare grade thresholds `85`, `70`, `50` appear in both `if/elif` chains | Named Constant |

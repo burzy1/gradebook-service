@@ -192,3 +192,8 @@ Note: `report.py` (from Lab 07) is outside today's task.
 
 ## Lab 10 — Task 4: `git bisect` Result
 - First bad commit: `5451e4ca2cd1f62f32ec5bbfb3b85bc13b841408` — `Tidy can_sit_exam`
+
+## Lab 10 — Task 6: Summary Questions
+- **(a) Merge vs. Rebase:** A merge keeps both branch histories and joins them with a new merge commit. A rebase replays one branch's commits on top of another branch, rewriting their hashes into a single straight-line history.
+- **(b) Why not rebase pushed commits:** Rebasing creates new commits with new hashes, rewriting history. If others already pulled those commits, their history diverges from yours and causes confusing conflicts or duplicate commits.
+- **(c) Why the given `ranking.py` test passed despite the bugs:** `test_normal_class` only tested a happy path (a non-empty class with positive scores and a single call to `honour_list`). It never tested a `0.0` top score, an empty dictionary, or calling `honour_list` a second time.

@@ -1,5 +1,5 @@
+import os
 PASS_MARK = 50
-
 
 def letter(percentage: float) -> str:
     """Grade a percentage from 0 to 100, returning A, B, C or F."""

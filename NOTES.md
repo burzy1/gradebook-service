@@ -250,3 +250,8 @@ help: Remove unused import: `os`
 
 Found 1 error.
 [*] 1 fixable with the `--fix` option.
+
+## Task 6: Protect main
+- **(a) Quality gate:** An automated check (such as `pytest`, `ruff`, or `mypy`) that must pass before code is allowed to merge.
+- **(b) What a matrix catches:** Version-specific deprecations, stdlib/typing differences, dependency wheel availability, or subtle behavior changes across Python 3.11, 3.12, and 3.13 that a single version misses.
+- **(c) Why protect `main`:** It prevents broken or unreviewed commits from landing on the default branch and enforces that every change passes CI via pull request.

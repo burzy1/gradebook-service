@@ -226,3 +226,27 @@ After restoring `requirements.txt` and reinstalling from it, `git diff requireme
 ## Task 1: First workflow
 - **Run name:** `Lab 12 Task 1: add initial GitHub Actions CI workflow` (CI #1)
 - **Duration:** `27s`
+
+## Task 3: A red build
+- **Failed step:** `ruff check .`
+- **Error line:** *(paste the exact error line from GitHub Actions here)*
+- **Earlier steps that passed:** `actions/checkout@v4`, `actions/setup-python@v5`, `pip install -r requirements.txt`, `pip install -e . --no-deps`, `python -m pytest`
+- **Why the job is red anyway:** A CI job runs steps in order and stops at the first failing step; because `ruff check .` is a required quality gate, its failure marks the entire job red even though the tests passed.
+
+## Task 3: Error
+F401 [*] `os` imported but unused
+ --> result.py:1:8
+  |
+1 | import os
+  |        ^^
+2 |
+3 | PASS_MARK = 50
+  |
+help: Remove unused import: `os`
+  |
+  - import os
+1 |
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

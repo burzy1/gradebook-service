@@ -15,3 +15,12 @@ curl localhost:8000/report
 ```
 
 It works. That is the only claim made for it.
+
+# gradebook-service
+
+## Setup
+1. `python -m venv .venv`
+2. `.venv\Scripts\activate`
+3. `python -m pip install -r requirements.txt`
+4. `python -m pip install -e . --no-deps`
+5. `python -m pytest`

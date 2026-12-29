@@ -197,3 +197,26 @@ Note: `report.py` (from Lab 07) is outside today's task.
 - **(a) Merge vs. Rebase:** A merge keeps both branch histories and joins them with a new merge commit. A rebase replays one branch's commits on top of another branch, rewriting their hashes into a single straight-line history.
 - **(b) Why not rebase pushed commits:** Rebasing creates new commits with new hashes, rewriting history. If others already pulled those commits, their history diverges from yours and causes confusing conflicts or duplicate commits.
 - **(c) Why the given `ranking.py` test passed despite the bugs:** `test_normal_class` only tested a happy path (a non-empty class with positive scores and a single call to `honour_list`). It never tested a `0.0` top score, an empty dictionary, or calling `honour_list` a second time.
+
+
+After restoring `requirements.txt` and reinstalling from it, `git diff requirements.txt` printed nothing again.
+
+# Lab 11 notes
+
+## Task 1: Start and see the problem
+- **Python version:** `Python 3.14.7` (check with `python --version`)
+- **pytest version:** `9.1.1` (from `python -m pip list`)
+- **Why a classmate could get a different version next month:** Unpinned installs (`pip install pytest`) resolve against the latest PyPI release at install time, so new minor/patch versions or transitive dependency updates can change what gets installed.
+
+## Task 3: Locked versions
+- **Requested in `dev`:** `pytest`, `ruff`, `mypy`, `build`
+- **Additional packages in `requirements.txt`:** `pluggy`, `iniconfig` (plus transitive packages like `colorama`, `Pygments`, `packaging`, `pyproject_hooks`)
+
+## Task 5: Build a wheel
+- **Inside the wheel (`dist\gradebook_service-0.1.0-py3-none-any.whl`):** *(paste `python -m zipfile -l dist\gradebook_service-0.1.0-py3-none-any.whl` output here)*
+- **Not inside the wheel:** `tests/`, `NOTES.md`, `AI-USAGE.md`, `README.md`, `lock.py`, `.venv/`, `dist/`, `build/`
+
+## Task 6: Setup steps and finish
+- **(a) Range vs. pin:** Use ranges (e.g., `pytest>=8`) in `pyproject.toml` to state compatible requirements; use pins (e.g., `pytest==9.1.1`) in `requirements.txt` for reproducible lockfile builds.
+- **(b) Why commit `requirements.txt` but not `.venv`:** `requirements.txt` is small, readable text that records exact versions for `git diff` review, whereas `.venv` is OS-specific, large, and regenerable.
+- **(c) Why test setup steps on a fresh copy:** It catches missing files, wrong paths, hidden assumptions from your local machine, or undeclared dependencies before anyone else tries to run the project.

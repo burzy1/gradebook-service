@@ -1,6 +1,7 @@
 """Shared pytest fixtures for gradebook tests."""
 
 import pytest
+
 import gradebook
 
 

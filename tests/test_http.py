@@ -1,12 +1,13 @@
 import http.client
 import http.server
+import json
 import threading
 from collections.abc import Iterator
 from typing import Any
 
-import gradebook
 import pytest
-import json
+
+import gradebook
 
 
 @pytest.fixture

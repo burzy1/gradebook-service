@@ -24,3 +24,5 @@ It works. That is the only claim made for it.
 3. `python -m pip install -r requirements.txt`
 4. `python -m pip install -e . --no-deps`
 5. `python -m pytest`
+
+![CI](https://github.com/burzy1/gradebook-service/actions/workflows/ci.yml/badge.svg)

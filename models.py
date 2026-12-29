@@ -3,6 +3,7 @@
 import math
 from dataclasses import dataclass
 from typing import Any
+
 from errors import ValidationError
 
 

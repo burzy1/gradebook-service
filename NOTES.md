@@ -220,3 +220,38 @@ After restoring `requirements.txt` and reinstalling from it, `git diff requireme
 - **(a) Range vs. pin:** Use ranges (e.g., `pytest>=8`) in `pyproject.toml` to state compatible requirements; use pins (e.g., `pytest==9.1.1`) in `requirements.txt` for reproducible lockfile builds.
 - **(b) Why commit `requirements.txt` but not `.venv`:** `requirements.txt` is small, readable text that records exact versions for `git diff` review, whereas `.venv` is OS-specific, large, and regenerable.
 - **(c) Why test setup steps on a fresh copy:** It catches missing files, wrong paths, hidden assumptions from your local machine, or undeclared dependencies before anyone else tries to run the project.
+
+# Lab 12 notes
+
+## Task 1: First workflow
+- **Run name:** `Lab 12 Task 1: add initial GitHub Actions CI workflow` (CI #1)
+- **Duration:** `27s`
+
+## Task 3: A red build
+- **Failed step:** `ruff check .`
+- **Error line:** *(paste the exact error line from GitHub Actions here)*
+- **Earlier steps that passed:** `actions/checkout@v4`, `actions/setup-python@v5`, `pip install -r requirements.txt`, `pip install -e . --no-deps`, `python -m pytest`
+- **Why the job is red anyway:** A CI job runs steps in order and stops at the first failing step; because `ruff check .` is a required quality gate, its failure marks the entire job red even though the tests passed.
+
+## Task 3: Error
+F401 [*] `os` imported but unused
+ --> result.py:1:8
+  |
+1 | import os
+  |        ^^
+2 |
+3 | PASS_MARK = 50
+  |
+help: Remove unused import: `os`
+  |
+  - import os
+1 |
+  |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+
+## Task 6: Protect main
+- **(a) Quality gate:** An automated check (such as `pytest`, `ruff`, or `mypy`) that must pass before code is allowed to merge.
+- **(b) What a matrix catches:** Version-specific deprecations, stdlib/typing differences, dependency wheel availability, or subtle behavior changes across Python 3.11, 3.12, and 3.13 that a single version misses.
+- **(c) Why protect `main`:** It prevents broken or unreviewed commits from landing on the default branch and enforces that every change passes CI via pull request.

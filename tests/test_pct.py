@@ -2,8 +2,9 @@
 
 from typing import Any
 
-import gradebook
 import pytest
+
+import gradebook
 
 
 @pytest.mark.parametrize(

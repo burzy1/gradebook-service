@@ -1,6 +1,7 @@
 """Unit tests for models and parsers."""
 
 import pytest
+
 from errors import ValidationError
 from models import Assessment, parse_assessment, parse_number, parse_student
 

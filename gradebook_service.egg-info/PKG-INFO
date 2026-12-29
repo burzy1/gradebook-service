@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: gradebook-service
+Version: 0.1.0
+Summary: Student gradebook service
+Requires-Python: >=3.11
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"
+Requires-Dist: mypy>=1.11; extra == "dev"
+Requires-Dist: build>=1.2; extra == "dev"

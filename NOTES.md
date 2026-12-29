@@ -220,3 +220,9 @@ After restoring `requirements.txt` and reinstalling from it, `git diff requireme
 - **(a) Range vs. pin:** Use ranges (e.g., `pytest>=8`) in `pyproject.toml` to state compatible requirements; use pins (e.g., `pytest==9.1.1`) in `requirements.txt` for reproducible lockfile builds.
 - **(b) Why commit `requirements.txt` but not `.venv`:** `requirements.txt` is small, readable text that records exact versions for `git diff` review, whereas `.venv` is OS-specific, large, and regenerable.
 - **(c) Why test setup steps on a fresh copy:** It catches missing files, wrong paths, hidden assumptions from your local machine, or undeclared dependencies before anyone else tries to run the project.
+
+# Lab 12 notes
+
+## Task 1: First workflow
+- **Run name:** `Lab 12 Task 1: add initial GitHub Actions CI workflow` (CI #1)
+- **Duration:** `27s`

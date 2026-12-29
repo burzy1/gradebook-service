@@ -1,7 +1,9 @@
 import pytest
-from rules import ensure_weight_fits
-from gradebook import add_mark, STATE, ValidationError
+
+from gradebook import ValidationError, add_mark
 from models import Mark
+from rules import ensure_weight_fits
+
 
 @pytest.mark.parametrize(
     "existing, new, expected_valid",

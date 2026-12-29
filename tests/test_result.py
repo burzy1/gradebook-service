@@ -1,5 +1,5 @@
-from result import add_bonus, letter
-from result import PASS_MARK, letter, passed
+from result import PASS_MARK, add_bonus, letter, passed
+
 
 def test_letters() -> None:
     assert letter(90) == "A"
